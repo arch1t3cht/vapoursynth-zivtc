@@ -265,7 +265,7 @@ fn DoMicsCreate(in: ZAPI.ZMap(*const vs.Map), out: ZAPI.ZMap(*vs.Map), zapi: ZAP
         .chroma = in.getBool("chroma") orelse true,
         .cthresh = in.getInt(i32, "cthresh") orelse 9,
         .blockx = in.getInt(u32, "blockx") orelse 16,
-        .blocky = in.getInt(u32, "blockx") orelse 16,
+        .blocky = in.getInt(u32, "blocky") orelse 16,
     };
 
     if (data.cthresh < -1 or data.cthresh > 100) {
