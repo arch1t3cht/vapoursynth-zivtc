@@ -101,7 +101,7 @@ fn ComputeMic(src: ZAPI.ZFrame(*const vs.Frame), cmask: ZAPI.ZFrame(*vs.Frame), 
             const cmkpnn = cmkp[((y << ssh) + 2) * cmkstride..];
 
             const cmkpUm1 = cmkpU[(y - 1) * cmkstrideUV..];  // Chroma rows y - 1    (since we cannot use negative slice indices)
-            const cmkpVm1 = cmkpV[(y - 1) * cmkstrideUV..];  // Chroma rows y - 1    (since we cannot use negative slice indices)
+            const cmkpVm1 = cmkpV[(y - 1) * cmkstrideUV..];
 
             for (1..wUV - 1) |x| {
                 // Check if, in either U or V, pixel (x, y) as well as any adjacent pixel (including diagonally) is combed
@@ -145,7 +145,7 @@ fn ComputeMic(src: ZAPI.ZFrame(*const vs.Frame), cmask: ZAPI.ZFrame(*vs.Frame), 
     @memset(carray, 0);
 
     // Look for columns of three "combed" luma pixels on top of one another.
-    // For each block of size blockx x blocky, shifted horizontally and verticle by some multiple of xhalf and yhalf respectively,
+    // For each block of size blockx x blocky, shifted horizontally and vertically by some multiple of xhalf and yhalf respectively,
     // count the number of such columns in that block.
     //
     // The frame's mic is the maximum count across all these blocks.
